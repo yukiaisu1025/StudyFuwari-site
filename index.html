@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>StudyFuwari 公式サイト</title>
+<meta name="claude:search" content="中学生・高校生のための無料の学習アプリ StudyFuwari の公式サイト。勉強時間のつまみを動かすと、雲のキャラクターのフワリンが空へのぼる。このアプリの特別な機能「フワリンに教える」のやりかた5つ、図のヒント、13の画面、172単元の一覧、はじめかた、よくある質問をのせた、空色の紹介ページ（ランディングページ）。">
+<meta name="description" content="StudyFuwari（スタディーフワリ）は、中学生・高校生のための無料の学習アプリです。勉強1分で、雲のフワリンが空を10mのぼります。5教科172単元の問題と解説、計画、タイマー、復習、志望校の管理がひとつに。登録なしで、ブラウザからすぐ使えます。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b4a97">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StudyFuwari">
+<meta property="og:title" content="StudyFuwari 公式サイト">
+<meta property="og:description" content="勉強した時間だけ、空へのぼろう。中学生・高校生のための無料の学習アプリです。">
+<meta property="og:url" content="https://yukiaisu1025.github.io/StudyFuwari-site/">
+<meta property="og:image" content="https://yukiaisu1025.github.io/StudyFuwari-site/img/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://yukiaisu1025.github.io/StudyFuwari-site/">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* 空の青・雲の白・赤ペンの赤・マーカーの黄。アプリと同じ色と文字を使う。昼の空から、下へいくほど宇宙に近づく */
+:root{color-scheme:light;--ink:#11284a;--ink2:#41587b;--line:#c3daf0;--panel:#eaf5ff;--btn:#0a6fd0;--sky:#1c8fe8;--deep:#0b4a97;--red:#e02f2a;--redt:#c4221d;--mark:#ffe680;--space:#030818;--g:max(5vw,18px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.8 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:900;line-height:1.3;text-wrap:balance;word-break:auto-phrase}
+h2{font-size:clamp(28px,3.7vw,46px)}
+h3{font-size:19px}
+p,li,dd{text-wrap:pretty}
+a{color:var(--btn);text-underline-offset:4px}
+b{font-weight:900}
+.nb{display:inline-block}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:12px;box-shadow:0 0 0 6px var(--ink)}
+.band{padding:clamp(56px,7vw,104px) var(--g)}
+.wrap{max-width:1200px;margin:0 auto}
+.lead{margin-top:16px;max-width:38em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 28px;border-radius:99px;font-weight:900;font-size:18px;line-height:1.3;text-decoration:none;background:var(--btn);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none;fill:currentColor}
+.btn.w{background:#fff;color:#085db0}
+.btn.o{background:none;color:#fff;border:2px solid #fff}
+
+/* 上のメニュー */
+header{position:sticky;top:0;z-index:9;background:#fff;padding:env(safe-area-inset-top,0px) var(--g) 0}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none;flex:none}
+.logo img{width:42px;height:42px;border-radius:12px}
+nav{display:flex;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 13px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;border-radius:99px}
+nav a:hover{background:var(--panel)}
+header .btn{min-height:46px;padding:8px 20px;font-size:16px;flex:none}
+
+/* さいしょの空 */
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--sky);display:flex;flex-direction:column;min-height:min(860px,calc(100svh - 68px));padding:clamp(28px,4.4vw,60px) var(--g) 74px}
+.sk{position:absolute;inset:0;z-index:-2}
+.sk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity .5s}
+.sk img.on{opacity:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,48,112,.9),rgba(7,48,112,.66) 38%,rgba(7,48,112,0) 68%)}
+.hero>.wrap{width:100%;flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px 40px;grid-template-rows:1fr auto}
+.copy{align-self:center}
+h1{font-size:clamp(34px,4.7vw,66px);line-height:1.2}
+.copy>p{margin-top:20px;font-size:18px;font-weight:700;max-width:31em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.copy .fine{font-size:15px;margin-top:16px}
+.lane{position:relative;min-height:330px}
+.lane i{position:absolute;left:50%;bottom:-40px;width:0;height:calc((100% - 200px)*var(--v) + 90px);border-left:5px dotted #fff;opacity:.9}
+.lane div{position:absolute;left:50%;bottom:calc((100% - 210px)*var(--v));width:230px;margin-left:-115px}
+.lane .ring{position:absolute;inset:-18px;width:266px;max-width:none;fill:none;stroke-linejoin:round}
+.lane .fw{position:relative;width:176px;height:176px;margin:27px auto;animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-9px)}}
+.gauge{position:relative;z-index:1;grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 40px;align-items:center;padding:16px 26px 18px;border-radius:26px;background:rgba(5,24,64,.86)}
+.gauge dl{display:flex;gap:30px}
+.gauge dt{font-size:14px;font-weight:700}
+.gauge dd{font-size:30px;font-weight:900;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+#hr{min-width:6.1em}#al{min-width:4.1em}
+.gauge label{display:block;font-size:15px;font-weight:700}
+.gauge output{grid-column:1/-1;font-size:16px;font-weight:700}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#fff calc(var(--v)*100%),rgba(255,255,255,.32) 0)}
+input[type=range]::-moz-range-track{height:12px;border-radius:9px;background:rgba(255,255,255,.32)}
+input[type=range]::-moz-range-progress{height:12px;border-radius:9px;background:#fff}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-11px;border-radius:50%;background:var(--red);border:5px solid #fff}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--red);border:5px solid #fff}
+.edge{position:absolute;left:0;right:0;bottom:-1px;height:44px;background:radial-gradient(circle at 50% 74px,#fff 73px,transparent 74px) 0 0/118px 44px repeat-x,radial-gradient(circle at 50% 60px,#fff 45px,transparent 46px) 59px 0/118px 44px repeat-x}
+
+/* 本物の画面 */
+.ph{flex:none;border:7px solid var(--ink);border-radius:38px;overflow:hidden;background:#fff}
+.ph img{width:100%}
+
+/* 特別な機能：フワリンに教える */
+.tin{padding-bottom:clamp(34px,4vw,56px)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:24px;font-weight:700}
+.path b{padding:7px 20px;border-radius:99px;background:var(--ink);color:#fff;font-size:18px}
+.path i{width:10px;height:10px;border:solid var(--red);border-width:4px 4px 0 0;transform:rotate(45deg);margin:0 3px 0 -1px}
+.tk{background:var(--btn);color:#fff;padding-top:clamp(40px,4.4vw,64px)}
+.tk ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 32px;counter-reset:s}
+.tk li{counter-increment:s;position:relative}
+.tk li>img{width:100%;border-radius:26px}
+.tk h3{display:flex;gap:12px;align-items:center;margin:16px 0 6px;font-size:20px}
+.tk h3::before{content:counter(s);flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--red);border:3px solid #fff;color:#fff;font-size:19px;line-height:1}
+.tk .go{display:grid;justify-items:center;align-content:center;gap:16px}
+.tk .go>img{width:min(200px,60%);border-radius:0}
+
+/* 図のヒント */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.duo .t{align-self:center;padding:clamp(48px,6vw,88px) clamp(24px,5vw,80px);padding-left:max(var(--g),calc((100vw - 1200px)/2))}
+.duo.r .t{order:2;padding-left:clamp(24px,5vw,80px);padding-right:max(var(--g),calc((100vw - 1200px)/2))}
+.duo .f{display:flex;justify-content:center;gap:clamp(12px,2vw,28px);padding:clamp(36px,4vw,60px) 20px 0;contain:size;min-height:clamp(500px,48vw,620px);overflow:hidden}
+.f .ph{width:min(46%,290px);height:max-content}
+.f .ph+.ph{margin-top:56px}
+.f.y{background:var(--mark)}
+.stp{counter-reset:s;margin-top:26px;display:grid;gap:18px}
+.stp li{counter-increment:s;position:relative;padding-left:54px}
+.stp li::before{content:counter(s);position:absolute;left:0;top:2px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;line-height:1}
+.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin-top:24px;font-weight:700}
+.big b{font-size:60px;line-height:1.1;color:var(--redt);font-variant-numeric:tabular-nums}
+
+/* 画面の一覧 */
+.scr{background:var(--panel);padding-right:0;padding-left:0}
+.scr>.wrap{padding:0 var(--g);max-width:calc(1200px + 2*var(--g))}
+.jump{display:flex;gap:8px;margin-top:26px;align-items:center;flex-wrap:wrap}
+.jump button{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 18px;border:0;border-radius:99px;background:#fff;font-weight:700;cursor:pointer}
+.jump button[aria-pressed=true]{background:var(--btn);color:#fff}
+.jump .ar{padding:0;width:46px;justify-content:center}.jump .ar:first-of-type{margin-left:auto}
+.jump svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gal{position:relative;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(var(--g),calc((100vw - 1200px)/2));padding:28px max(var(--g),calc((100vw - 1200px)/2)) 20px}
+.gal li{flex:none;width:min(258px,70vw);scroll-snap-align:start}
+.gal h3{margin:16px 0 4px;display:flex;gap:10px;align-items:baseline}
+.gal h3 small{font-size:14px;font-weight:700;color:var(--redt)}
+.gal p{font-size:16px;line-height:1.7}
+.src{font-size:14px;color:var(--ink2);margin-top:8px}
+
+/* 単元 */
+.uni{background:var(--deep);color:#fff}
+.uni .big{margin-top:18px;gap:0 34px}
+.uni .big span{white-space:nowrap}.uni .big b{color:#fff;margin-right:4px}
+.ut{margin-top:30px;border-top:2px solid rgba(255,255,255,.35)}
+.ut li{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr);gap:8px 32px;padding:20px 0;border-bottom:2px solid rgba(255,255,255,.35)}
+.ut h3{font-size:26px}
+.ut .q{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:16px}
+.ut .q b{font-size:22px}
+.ut .bar{height:14px;margin:6px 0 4px;border-radius:9px;background:var(--mark)}
+.ut .h .bar{background:#9fd6ff}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.ut summary{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.ut details p{font-size:15px;line-height:1.75}
+
+/* 部屋 */
+.room{background:#bfe6ff}
+.room .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.room>.wrap>img{width:100%;border-radius:34px;border:8px solid #fff}
+.fc{grid-column:1/-1;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+
+/* はじめかた */
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:34px;counter-reset:s}
+.st>li{counter-increment:s}
+.st h3{font-size:22px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.st h3::before{content:counter(s);flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;font-size:22px;line-height:1}
+.dev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:32px 48px;margin-top:52px;padding:34px clamp(20px,3vw,44px);border-radius:34px;background:var(--panel);align-items:start}
+.dev h3{margin-bottom:6px}
+.dev figure{display:grid;justify-items:center;gap:8px;font-size:14px;font-weight:700;text-align:center}
+.dev figure img{width:148px;height:148px;border-radius:18px}
+
+/* 大切なこと・新しくなったこと */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px}
+.info{background:var(--mark)}
+.info h2{font-size:clamp(26px,2.8vw,34px)}
+.two dl{margin-top:22px;display:grid;gap:18px}
+.two dt{font-weight:900;font-size:18px}
+.ver dl>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px}
+.ver dl>div>dt{font-size:22px;line-height:1.4;color:var(--redt)}
+
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px;align-items:start}
+.faq details{border-bottom:2px solid var(--line)}
+.faq details:first-child{border-top:2px solid var(--line)}
+.faq summary{padding:14px 0;font-size:18px;font-weight:900;list-style:none;gap:16px;line-height:1.5}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";margin-left:auto;margin-right:6px;flex:none;width:11px;height:11px;border:solid var(--btn);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .2s}
+.faq [open] summary::after{transform:rotate(225deg)}
+.faq details p{padding:0 0 20px;max-width:42em}
+
+/* さいごの宇宙 */
+.end{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--space);text-align:center;padding-bottom:clamp(190px,24vw,330px)}
+.end>img.bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.end .fw{width:190px;margin:0 auto 14px}
+.end .cta{justify-content:center}
+footer{background:var(--space);color:#dbe8fb;padding:36px var(--g) calc(36px + env(safe-area-inset-bottom,0px));font-size:15px}
+footer a{color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 48px}
+footer .logo{color:#fff}
+footer ul{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+footer li a{display:flex;align-items:center;min-height:44px}
+footer p{grid-column:1/-1;font-size:14px}
+
+@media(max-width:980px){
+ header .wrap{flex-wrap:wrap;gap:0 12px;padding-top:8px}header .btn{margin-left:auto}
+ nav{order:3;width:calc(100% + 2*var(--g));margin:0 calc(-1*var(--g));padding:0 calc(var(--g) - 13px)}
+ html{scroll-padding-top:118px}
+ .hero{min-height:0}
+ .tk ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+ .ut li{gap:8px 20px}
+ .fc{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .dev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dev figure{grid-column:1/-1}
+}
+@media(max-width:720px){
+ body{font-size:16px}
+ .hero::before{background:linear-gradient(rgba(7,48,112,.86),rgba(7,48,112,.62) 40%,rgba(7,48,112,0) 62%)}
+ .hero>.wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:8px}
+ .copy{display:contents}.copy>p{margin-top:4px;font-size:16px;line-height:1.7}.cta{order:1;margin-top:8px;gap:10px}.cta .btn{flex:1 1 auto;padding:10px 16px;font-size:17px}.lane{order:2}.gauge{order:3}.copy .fine{order:4;margin-top:8px}
+ .lane{min-height:300px}.lane div{transform:scale(.8);transform-origin:50% 100%}
+ .gauge{grid-template-columns:minmax(0,1fr);padding:14px 18px 16px}.gauge dl{gap:20px;justify-content:space-between}.gauge dd{font-size:25px}#hr{min-width:0}#al{min-width:0;text-align:right}.gauge dl div:last-child{text-align:right}
+ .duo,.room .wrap,.st,.two,.faq .wrap,.dev,footer .wrap{grid-template-columns:minmax(0,1fr)}
+ .duo .t,.duo.r .t{order:0;padding:52px var(--g) 32px}
+ .duo .f{min-height:min(90vw,470px)}.f .ph{width:min(47%,240px);border-width:5px;border-radius:26px}.f .ph+.ph{margin-top:36px}
+ .big b{font-size:48px}
+ .jump .ar{display:none!important}
+ .ut li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ut h3{grid-column:1/-1}
+ .ut .q{flex-wrap:wrap;gap:0 6px;font-size:14px}.ut .q b{font-size:19px}
+ .dev figure{display:none}
+}
+@media(max-width:560px){
+ .tk ol{grid-template-columns:minmax(0,1fr);gap:32px}.tk h3{font-size:19px}
+ .path{gap:8px}.path b{padding:6px 14px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top"><img src="img/icon-192.png" alt="" width="192" height="192">StudyFuwari</a>
+  <nav aria-label="このサイトのメニュー"><a href="#teach">特別な機能</a><a href="#screens">画面</a><a href="#units">問題</a><a href="#start">はじめかた</a><a href="#faq">よくある質問</a></nav>
+  <a class="btn" href="https://yukiaisu1025.github.io/StudyFuwari/">アプリをひらく</a>
+</div></header>
+
+<main>
+<section class="hero" id="top">
+  <div class="sk" aria-hidden="true"><img src="img/sky0.svg" alt=""><img src="img/sky1.svg" alt="" class="on"><img src="img/sky2.svg" alt=""><img src="img/sky3.svg" alt=""><img src="img/sky4.svg" alt=""></div>
+  <div class="wrap" id="cl" style="--v:.263">
+    <div class="copy">
+      <h1>勉強した時間だけ、<br>空へのぼろう。</h1>
+      <p>StudyFuwariは、雲の「フワリン」と使う、中学生・高校生のための学習アプリです。問題をとく、計画を立てる、時間をはかる、復習する。ぜんぶ、ここでできます。</p>
+      <div class="cta"><a class="btn w" href="https://yukiaisu1025.github.io/StudyFuwari/"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.6v12.8a1 1 0 0 0 1.5.9l10.6-6.4a1 1 0 0 0 0-1.8L5.5 1.7A1 1 0 0 0 4 2.6z"/></svg>アプリをひらく</a><a class="btn o" href="#screens">画面を見る</a></div>
+      <p class="fine">無料・登録なし。スマホ、タブレット、パソコンのブラウザで使えます。いまはベータ版（お試し版）です。</p>
+    </div>
+    <div class="lane"><i></i><div><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><path id="pt" stroke="#fff" stroke-width="8.6"/><path id="pr" stroke="#e02f2a" stroke-width="5.4"/></svg><img class="fw" id="fw" src="img/fuwarin/grin.webp" alt="フワリン" width="320" height="320"></div></div>
+    <div class="gauge">
+      <dl><div><dt>勉強した時間</dt><dd id="hr">3時間</dd></div><div><dt>フワリンの高さ</dt><dd id="al">1,800m</dd></div></dl>
+      <div><label for="rg">つまみを動かすと、フワリンがのぼります<span class="nb">（1分で10m）</span></label><input type="range" id="rg" min="0" max="900" value="237"></div>
+      <output id="nx" for="rg">東京スカイツリーをこえた。富士山まで、あと3時間18分。</output>
+    </div>
+  </div>
+  <div class="edge"></div>
+</section>
+
+<section id="teach">
+  <div class="band tin"><div class="wrap">
+    <h2>StudyFuwariの特別な機能、<wbr><span class="nb">「フワリンに教える」</span></h2>
+    <p class="lead">前の自分のまちがいが、フワリンの答案になって返ってきます。それを見つけて、きみが先生になって教えます。調べたかぎり、ほかのアプリにはない機能です（2026年12月）。</p>
+    <p class="path"><span>場所は</span><b>勉強</b><i></i><b>復習</b><i></i><b>はじめる</b></p>
+  </div></div>
+  <div class="band tk"><div class="wrap">
+    <ol>
+      <li><img src="img/shots/step1.webp" alt="二次方程式の問題で「−7」をえらんで、まちがえた画面。正しい答えは9" width="780" height="576"><h3>問題をまちがえる</h3><p>アプリが、そのときの答えを覚えておきます。</p></li>
+      <li><img src="img/shots/step2.webp" alt="同じ問題に、フワリンが「−7」と書いた答案" width="780" height="576"><h3>次の日、フワリンが同じまちがいをする</h3><p>きみと同じまちがいを、答案に書いてきます。</p></li>
+      <li><img src="img/shots/step3.webp" alt="フワリンの答案の下に「あってる」「ちがうよ」のボタンがある画面" width="780" height="576"><h3>○か×をつける</h3><p>正しい答案もまざっているので、全部×にはできません。</p></li>
+      <li><img src="img/shots/step4.webp" alt="「よくわかったよ！ じつはこれ、きのうのきみの答えでした。もう、教えられるようになったね。」と出た画面" width="780" height="576"><h3>正しい答えを教える</h3><p>教えられると、「じつはこれ、きのうのきみの答えでした」と種あかしが出ます。</p></li>
+      <li><img src="img/shots/step5.webp" alt="ヒントをおすと、フワリンが「前に、きみが教えてくれたコツ。『正の数』と書いてあったら、マイナスの答えは消す」と言う画面" width="780" height="576"><h3>コツをひとこと残す</h3><p>次に同じ問題でヒントをおすと、自分の言葉がヒントになって返ってきます。</p></li>
+      <li class="go"><img src="img/fuwarin/love.webp" alt="よろこぶフワリン" width="320" height="320"><a class="btn w" href="https://yukiaisu1025.github.io/StudyFuwari/">アプリでやってみる</a></li>
+    </ol>
+  </div></div>
+</section>
+
+<section class="duo r" id="figs">
+  <div class="t">
+    <h2>図のない図形の問題も、<wbr>ヒントで図が出る。</h2>
+    <p class="lead">「図のヒント」をおすと、問題文の数字を読みとって図をかきます。もとめるところは赤い「？」、考える助けになる線は青です。</p>
+    <p class="big"><b>638</b>問の数学の問題で使えます</p>
+    <p class="lead">図をかくと答えがわかってしまう問題では、出ません。図は、だいたいの形です。</p>
+  </div>
+  <div class="f y"><div class="ph"><img src="img/shots/fig0.webp" alt="正四角錐の高さをもとめる問題。文だけで、図はない" width="640" height="1312"></div><div class="ph"><img src="img/shots/fig1.webp" alt="「図のヒント」をおしたあと。同じ問題に、長さと「？」が入った正四角錐の図が出ている" width="640" height="1312"></div></div>
+</section>
+
+<section class="band scr" id="screens">
+  <div class="wrap">
+    <h2>メニューは5つ。画面はこうなっています。</h2>
+    <div class="jump" id="jp"></div>
+  </div>
+  <ul class="gal" id="gl" tabindex="0" aria-label="アプリの画面。横に動かせます"></ul>
+  <div class="wrap"><p class="src">画面は、アプリに入っている「サンプルのデータ」で写したものです。学校の名前は書きかえています。</p></div>
+</section>
+
+<section class="band uni" id="units">
+  <div class="wrap">
+    <h2>中学と高校の5教科。ヒントと解説つき。</h2>
+    <p class="big"><span><b>172</b>単元</span><span>約<b>2万1千</b>問</span></p>
+    <p class="lead">点数は、SからEのランクで出ます。中学の84単元には、自分で書いて答える応用問題もあります。</p>
+    <ul class="ut" id="ut"></ul>
+    <p class="lead" style="font-size:15px">問題の数に、応用問題は入れていません。</p>
+  </div>
+</section>
+
+<section class="band room">
+  <div class="wrap">
+    <img src="img/room.webp" alt="フワリンの部屋。本だなと勉強づくえがあり、必勝はちまきをまいたフワリンが笑っている" width="712" height="468">
+    <div>
+      <h2>勉強したぶん、<wbr>部屋がにぎやかに。</h2>
+      <p class="lead">勉強1分で1ポイント。やることを終えたときと、復習をしたときは5ポイント。たまったポイントで、着せかえ14種類と、部屋のかざり20種類がそろえられます。</p>
+      <p class="lead">高くのぼらないと手に入らないものもあります。宇宙ヘルメットは、高度100kmから。</p>
+    </div>
+    <div class="fc" id="fc" role="img" aria-label="フワリンの16の表情"></div>
+  </div>
+</section>
+
+<section class="band" id="start">
+  <div class="wrap">
+    <h2>1分で、はじめられます。</h2>
+    <ol class="st">
+      <li><h3>ひらく</h3><p>「アプリをひらく」をおすだけ。ダウンロードも、メールアドレスもいりません。</p></li>
+      <li><h3>質問に答える</h3><p>フワリンが、学年、目標、志望校や次のテスト、にがてな科目、使える時間を聞きます。ぜんぶ、とばせます。</p></li>
+      <li><h3>おすすめから、とく</h3><p>答えに合わせて、おすすめの問題と最初の予定ができます。画面の案内も、続けて見られます。</p></li>
+    </ol>
+    <div class="dev">
+      <div><h3>iPhone・iPadのホーム画面に置く</h3><p>Safariでアプリをひらき、共有ボタン（四角から上に矢印）から「ホーム画面に追加」をえらびます。先に追加してから使いはじめるのが、おすすめです。Safariとは、記録が別々になるためです。</p></div>
+      <div><h3>Androidやパソコンに置く</h3><p>ブラウザのメニューの「ホーム画面に追加」や「アプリをインストール」からできます。</p><h3 style="margin-top:20px">置いておくと</h3><p>アプリのように開けて、電波がないところでも使えます。</p></div>
+      <figure><img src="img/qr.svg" alt="アプリのQRコード" width="296" height="296"><figcaption>スマホで読みとると<br>アプリがひらきます</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band info">
+  <div class="wrap two">
+    <div><h2>使う前に、知っておいてほしいこと</h2>
+      <dl>
+        <div><dt>記録は、きみの端末の中だけに保存します</dt><dd>サーバーには送りません。そのかわり、ブラウザのデータを消すと記録も消えます。ときどき、設定からバックアップを書き出してください。</dd></div>
+        <div><dt>問題と解説には、まちがいがあるかもしれません</dt><dd>教科書や、学校で習ったことと合わせて使ってください。</dd></div>
+        <div><dt>偏差値と入試日は、目安です</dt><dd>偏差値の目安が入っているのは、近畿の高校だけです。入試日は、2027年度の公立高校（福島県と島根県をのぞく45都道府県）を、2026年12月に確認したものです。必ず、募集要項で確かめてください。</dd></div>
+        <div><dt>ベータ版です</dt><dd>機能や見た目が、変わることがあります。</dd></div>
+      </dl>
+    </div>
+    <div class="ver"><h2>新しくなったこと</h2>
+      <p style="margin-top:14px">いまの版は、Ver Beta 1.8です。</p>
+      <dl>
+        <div><dt>1.8</dt><dd><b>図のヒント</b>　図のない図形やグラフの問題で、ヒントをおすと図が出るようになりました。</dd></div>
+        <div><dt>1.7</dt><dd><b>なめらかな動き</b>　画面のきりかえやカードめくりが、なめらかになりました。設定で、ひかえめにもできます。</dd></div>
+        <div><dt>1.6</dt><dd><b>フワリンの質問</b>　学年や目標を教えると、おすすめと予定がきみ向けになります。</dd></div>
+        <div><dt>1.5</dt><dd><b>フワリンに教える</b>　前の自分のまちがいを、フワリンに教えて直す復習が入りました。</dd></div>
+        <div><dt>1.4</dt><dd><b>勉強タブ</b>　5教科172単元の問題と解説が入りました。</dd></div>
+        <div><dt>1.3</dt><dd><b>問題集・写真ノート・本番タイマー</b>　ワークのペース計算と、大問ごとの時間の記録ができるようになりました。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap">
+    <h2>よくある質問</h2>
+    <div>
+      <details open><summary>お金はかかりますか？</summary><p>かかりません。無料で、会員登録もいりません。</p></details>
+      <details><summary>App StoreやGoogle Playにありますか？</summary><p>ありません。ブラウザでひらくアプリです。ホーム画面に追加すると、ほかのアプリと同じように使えます。</p></details>
+      <details><summary>機種変更をしたら、記録はどうなりますか？</summary><p>自動ではうつりません。前の端末の設定で「バックアップを書き出す」をおし、できたファイルを、新しい端末の設定の「バックアップを読みこむ」で入れてください。ノートの写真も、いっしょに入ります。</p></details>
+      <details><summary>AIに、勉強の記録が送られますか？</summary><p>アプリから自動で送ることはありません。AIに相談したいときは、アプリが相談の文を作ります。それを自分でコピーして、いつも使っているAIアプリに貼ります。</p></details>
+      <details><summary>画面をとじても、タイマーは進みますか？</summary><p>ポモドーロと本番タイマーは進みます。ストップウォッチは、タブをとじると止まり、次にひらいたとき、続きから使えます。</p></details>
+      <details><summary>小学生も使えますか？</summary><p>いまは、中学生と高校生のためのアプリです。小学生の単元は入っていません。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band end">
+  <img class="bg" src="img/sky4.svg" alt="">
+  <img class="fw" src="img/fuwarin/fight.webp" alt="はちまきをまいたフワリン" width="320" height="320">
+  <h2><span class="nb">今日の1分から、</span><span class="nb">のぼりはじめよう。</span></h2>
+  <div class="cta"><a class="btn w" href="https://yukiaisu1025.github.io/StudyFuwari/">アプリをひらく</a></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#top"><img src="img/icon-192.png" alt="" width="192" height="192">StudyFuwari</a>
+  <ul><li><a href="https://yukiaisu1025.github.io/StudyFuwari/">アプリ</a></li><li><a href="https://github.com/yukiaisu1025/StudyFuwari">GitHub</a></li><li><a href="https://yukiaisu1025.github.io/StudyGo/">同じ作者のアプリ「Study Go」</a></li></ul>
+  <p>アプリの学校の一覧は、文部科学省「学校コード一覧」（2026年5月1日時点・暫定版）をもとにした <a href="https://github.com/yhay81/gakko-code">yhay81/gakko-code</a>（MIT License）を加工して作っています。</p>
+</div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+// 花まるの輪（アプリと同じ形）
+let d = ''; for (let i = 0; i <= 9; i++) { const a = i / 9 * Math.PI * 2 - 1.2, x = (50 + 33 * Math.cos(a)).toFixed(1), y = (50 + 33 * Math.sin(a)).toFixed(1); d += i ? `A12.5 12.5 0 0 1 ${x} ${y}` : `M${x} ${y}`; }
+$('pt').setAttribute('d', d + 'z'); $('pr').setAttribute('d', d + 'z');
+
+// 勉強1分で10m。目じるしの高さは、アプリと同じ
+const MK = [[0, '地上'], [333, '東京タワー'], [634, '東京スカイツリー'], [3776, '富士山'], [8849, 'エベレスト'], [10000, '旅客機が飛ぶ高さ'], [25000, 'オゾン層'], [50000, '成層圏のてっぺん'], [100000, '宇宙の入り口'], [400000, '国際宇宙ステーション']];
+const FC = ['smile', 'grin', 'sparkle', 'surprise', 'love'], sk = [...document.querySelectorAll('.sk img')], rg = $('rg');
+const hm = n => { const h = Math.floor(n / 60), m = n % 60; return h ? (m && h < 100 ? `${h}時間${m}分` : `${h}時間`) : `${m}分`; };
+FC.forEach(f => { new Image().src = `img/fuwarin/${f}.webp`; });
+const climb = () => {
+  const v = +rg.value, i = Math.min(8, Math.floor(v / 100)), m = MK[i][0] + (MK[i + 1][0] - MK[i][0]) * (v / 100 - i), min = v % 100 ? Math.round(m / 10) : Math.ceil(m / 10), alt = min * 10;
+  const lv = alt >= 1e5 ? 4 : alt >= 8849 ? 3 : alt >= 3776 ? 2 : alt >= 634 ? 1 : 0, a = MK.filter(x => x[0] <= alt).pop(), b = MK.find(x => x[0] > alt);
+  $('cl').style.setProperty('--v', v / 900);
+  $('hr').textContent = hm(min); $('al').textContent = alt >= 1e4 ? `${(alt / 1000).toFixed(alt >= 1e5 ? 0 : 1)}km` : `${alt.toLocaleString()}m`;
+  $('nx').textContent = !b ? '国際宇宙ステーションに着いた！' : `${a[0] ? `${a[1]}をこえた。` : ''}${b[1]}まで、あと${hm(Math.ceil((b[0] - alt) / 10))}。`;
+  rg.setAttribute('aria-valuetext', `${$('hr').textContent}で${$('al').textContent}`);
+  sk.forEach((e, k) => e.classList.toggle('on', k === lv));
+  const s = `img/fuwarin/${FC[lv]}.webp`; if ($('fw').getAttribute('src') !== s) $('fw').src = s;
+};
+rg.addEventListener('input', climb); climb();
+
+// 画面の一覧
+const IC = { ホーム: 'M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H14V15h-4v5.5H5.5A1.5 1.5 0 0 1 4 19z', 計画: 'M6.5 5h11a3 3 0 0 1 3 3v9.500a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3.500 10h17M8 3v4M16 3v4M8 14h3M8 17h6', 勉強: 'M12 6.5C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13', タイマー: 'M4.500 13.500a7.500 7.500 0 1 0 15 0 7.500 7.500 0 1 0-15 0M12 9.500v4l2.500 2M9.500 3h5M12 3v3', 志望校: 'M6 21V4M6 4.500c4-2.500 7 2 12 0v9c-5 2-8-2.500-12 0' };
+const SC = [
+  ['ホーム', 'ホーム', '今日の勉強時間、今日の復習、今日のやること。入試までの日数も、ここでわかります。', 'home'],
+  ['計画', '予定', '日・週・月で見られます。終わらなかった分は、次の日へ自動でふり分けます。', 'plan'],
+  ['計画', '問題集', 'ワークを入れると、「1日何ページで間に合うか」を毎日計算します。', 'books'],
+  ['勉強', '問題', '学年と教科から、単元をえらんでときます。前の点数から、おすすめも出ます。', 'learn'],
+  ['勉強', 'カード', '単語や年号の暗記カード。めくる、4択、英語の読み上げができます。', 'card1'],
+  ['勉強', 'ノート', '文字、手書き、写真で残せます。言葉や答えをかくして、とき直せます。', 'notes'],
+  ['勉強', '復習', 'まちがえた問題、カード、ノートが、わすれかけるころにもう一度出ます。', 'review'],
+  ['タイマー', 'タイマー', 'ポモドーロとストップウォッチ。集中できる音も、4種類えらべます。', 'timer'],
+  ['タイマー', '本番タイマー', '過去問を試験時間どおりにといて、大問ごとの時間をふりかえります。', 'exam'],
+  ['タイマー', '記録', '教科ごとのグラフと、続いた日数。SNS用のカード画像も作れます。', 'stats'],
+  ['志望校', '志望校', '全国の高校・高専・大学・短大からさがせます。目標まであといくつかも出ます。', 'school'],
+  ['志望校', '模試', '偏差値のうつりかわりと、目標との差を、グラフで見ます。', 'mocks'],
+  ['志望校', '過去問', '年度と科目の表で、得点率と、合格ラインとの差がわかります。', 'past']];
+const gl = $('gl'), jp = $('jp'), names = Object.keys(IC);
+gl.innerHTML = SC.map(([g, n, t, f]) => `<li data-g="${g}"><div class="ph"><img src="img/shots/${f}.webp" alt="「${n}」の画面" width="640" height="1312" loading="lazy"></div><h3>${n}${g === n ? '' : `<small>${g}</small>`}</h3><p>${t}</p></li>`).join('');
+jp.innerHTML = names.map((n, i) => `<button type="button" id="j${i}" aria-pressed="${!i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>${n}</button>`).join('') + '<button type="button" class="ar" id="pv" aria-label="前の画面"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="ar" id="nt" aria-label="次の画面"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>';
+document.querySelector('.ar').style.marginLeft = 'auto';
+const li = [...gl.children], still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const off = e => e.offsetLeft - li[0].offsetLeft, at = () => { let k = 0; li.forEach((e, i) => { if (off(e) <= gl.scrollLeft + 40) k = i; }); return k; };
+const to = i => gl.scrollTo({ left: off(li[Math.max(0, Math.min(li.length - 1, i))]), behavior: still ? 'auto' : 'smooth' });
+let want = '', wt = 0;
+const mark = g => names.forEach((n, i) => $('j' + i).setAttribute('aria-pressed', n === g));
+names.forEach((n, i) => $('j' + i).addEventListener('click', () => { want = n; clearTimeout(wt); wt = setTimeout(() => { want = ''; }, 900); mark(n); to(li.findIndex(e => e.dataset.g === n)); }));
+$('pv').addEventListener('click', () => { want = ''; to(at() - 1); }); $('nt').addEventListener('click', () => { want = ''; to(at() + 1); });
+gl.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); want = ''; to(at() + (e.key === 'ArrowRight' ? 1 : -1)); } });
+gl.addEventListener('scroll', () => { if (!want) mark(gl.scrollLeft + gl.clientWidth > gl.scrollWidth - 4 && gl.scrollLeft > 4 ? '志望校' : li[at()].dataset.g); }, { passive: true });
+
+// 単元（アプリの単元の目録から。[問題の数, 単元の名前]）
+const UN = [{"k":"ja","n":"国語","j":[1000,"漢字の読み書き|古典|文法（倒置法など）|入試問題"],"h":[943,"評論・論説文|漢字・語彙|実用文・資料|古典文法|古文単語|古典の作品|漢文|近現代の文学|論理的な文章|小説・詩歌の鑑賞|小論文・プレゼン|古典の文学史"]},
+{"k":"ma","n":"数学","j":[1720,"数と式|一次方程式|比例・反比例|データの活用|単項式・多項式|連立方程式|一次関数|図形|箱ひげ図・確率|因数分解|二次関数|二次方程式|相似・円・三平方|標本調査|入試問題"],"h":[1804,"数と式|集合と命題|二次関数|図形と計量|データの分析|図形の性質|場合の数と確率|整数の性質|式と証明|複素数と方程式|図形と方程式|三角関数|指数・対数|微分・積分|数列|統計的な推測|極限|微分法|積分法|ベクトル|平面上の曲線"]},
+{"k":"en","n":"英語","j":[1940,"be動詞・三単現|現在進行形|助動詞 can|名詞・代名詞・疑問詞|未来形|1年文法の長文|must / have to / should|接続詞|不定詞|第4・5文型|比較|現在完了|長文|現在完了進行形|受け身|It is 〜 for 人 to …|関係代名詞|仮定法|間接疑問文|高校入試|リスニング"],"h":[1062,"品詞・文型|時制|助動詞|受動態|不定詞|動名詞|分詞|関係詞|比較|仮定法|否定・疑問・話法|名詞・冠詞・前置詞|特殊構文|語彙・熟語|長文読解|会話・英作文"]},
+{"k":"sc","n":"理科","j":[2090,"光と音|力と圧力|物質のすがた|気体・水溶液・状態変化|生物の観察・植物|火山・地震・地層|電流・電流と磁界|化学変化と原子・分子|細胞・動物のからだ・生物のなかま|天気とその変化|物体の運動と力|仕事とエネルギー|科学技術と人間|化学変化とイオン|電池・酸|アルカリと中和|生殖・遺伝・進化|地球と宇宙|自然と人間|入試問題"],"h":[1613,"科学と人間生活|力学|熱|波動|電磁気|原子|物質の構成|物質の変化|無機物質|有機化合物|高分子化合物|細胞と代謝|遺伝情報|体内環境|生態と環境|進化と系統|地球の活動と歴史|大気と海洋|宇宙の構造|理数探究基礎"]},
+{"k":"so","n":"社会","j":[3015,"世界の構成と地域|世界の気候と人々の生活|地域の調査・世界の諸地域|日本の構成と地域的特色|日本の諸地域|人類の出現・古代文明|縄文・弥生・古墳時代|飛鳥・奈良・平安時代|鎌倉時代|室町時代・戦国時代|安土桃山時代|江戸時代|開国〜大日本帝国憲法|日清・日露〜世界恐慌|満州事変・日中戦争|太平洋戦争・第二次世界大戦|戦後の民主化|冷戦と高度経済成長|現代の日本と世界|現代社会と私たちのくらし|日本国憲法と基本的人権|民主政治・地方自治|経済のしくみ|社会保障と国際社会|入試問題"],"h":[1582,"地理総合|系統地理|地誌|近代化と私たち|大衆化・グローバル化|日本史 原始・古代|日本史 中世|日本史 近世|日本史 近現代|世界史 古代|世界史 中世|世界史 近世|世界史 近現代|公共|倫理 源流思想|倫理 近現代・日本|現代の政治|現代の経済"]}];
+const mx = Math.max(...UN.flatMap(u => [u.j[0], u.h[0]]));
+const cell = (c, l, [n, t]) => { const a = t.split('|'); return `<div class="${c}"><p class="q">${l}<b>${n.toLocaleString()}問</b>${a.length}単元</p><div class="bar" style="width:${(n / mx * 100).toFixed(1)}%"></div><details><summary>単元を見る</summary><p>${a.join('、')}</p></details></div>`; };
+$('ut').innerHTML = UN.map(u => `<li><h3>${u.n}</h3>${cell('j', '中学', u.j)}${cell('h', '高校', u.h)}</li>`).join('');
+
+$('fc').innerHTML = ['normal', 'smile', 'grin', 'sparkle', 'surprise', 'question', 'sad', 'cry', 'angry', 'shy', 'sleepy', 'wink', 'panic', 'love', 'smug', 'fight'].map(f => `<img src="img/fuwarin/${f}.webp" alt="" width="320" height="320" loading="lazy">`).join('');
+}
+</script>
+</body>
+</html>
