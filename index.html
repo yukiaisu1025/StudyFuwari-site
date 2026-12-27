@@ -175,7 +175,10 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .info h2{font-size:clamp(26px,2.8vw,34px)}
 .two dl{margin-top:22px;display:grid;gap:18px}
 .two dt{font-weight:900;font-size:18px}
-.ver dl>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px}
+.ver dl>div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:520px;margin-top:18px}
+.now .ph{border-width:4px;border-radius:20px}.now img{display:block}
+.now figcaption{margin-top:6px;text-align:center;font-size:15px;font-weight:700;line-height:1.5}
 .ver dl>div>dt{font-size:22px;line-height:1.4;color:var(--redt)}
 
 .faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px;align-items:start}
@@ -323,7 +326,7 @@ footer p{grid-column:1/-1;font-size:14px}
   <div class="wrap">
     <h2>1分で、はじめられます。</h2>
     <ol class="st">
-      <li><h3>ひらく</h3><p>「アプリをひらく」をおすだけ。ダウンロードも、メールアドレスもいりません。</p></li>
+      <li><h3>ひらく</h3><p>「アプリをひらく」をおして、「ゲストログイン」をえらぶだけ。ダウンロードも、メールアドレスもいりません。</p></li>
       <li><h3>質問に答える</h3><p>フワリンが、学年、目標、志望校や次のテスト、にがてな科目、使える時間を聞きます。ぜんぶ、とばせます。</p></li>
       <li><h3>おすすめから、とく</h3><p>答えに合わせて、おすすめの問題と最初の予定ができます。画面の案内も、続けて見られます。</p></li>
     </ol>
@@ -346,8 +349,14 @@ footer p{grid-column:1/-1;font-size:14px}
       </dl>
     </div>
     <div class="ver"><h2>新しくなったこと</h2>
-      <p style="margin-top:14px">いまの版は、Ver Beta 1.9です。</p>
+      <p style="margin-top:14px">いまの版は、Ver Beta 2.0.0です。</p>
+      <div class="now">
+        <figure><div class="ph"><img src="img/shots/title.webp" alt="タイトル画面。「ゲストログイン」のボタンと、笑っているフワリン" width="640" height="1312" loading="lazy"></div><figcaption>タイトル</figcaption></figure>
+        <figure><div class="ph"><img src="img/shots/dress.webp" alt="着がえのおひろめ。リボンをつけたフワリン" width="640" height="1312" loading="lazy"></div><figcaption>着がえ</figcaption></figure>
+        <figure><div class="ph"><img src="img/shots/arrive.webp" alt="「東京スカイツリーに到着！」の画面。スカイツリーの上にフワリンがいる" width="640" height="1312" loading="lazy"></div><figcaption>到着</figcaption></figure>
+      </div>
       <dl>
+        <div><dt>2.0.0</dt><dd><b>到着のカットイン・着がえ・BGM</b>　東京スカイツリーなどの高さまでのぼると、空がガラスのように割れて「到着！」と出ます。フワリンの着がえのおひろめ、タイトル画面、BGMとタップ音も入りました。</dd></div>
         <div><dt>1.9</dt><dd><b>フワリンのマウスカーソル</b>　パソコンで使うと、カーソルがフワリンになります。設定で、ふつうのカーソルにもどせます。</dd></div>
         <div><dt>1.8</dt><dd><b>図のヒント</b>　図のない図形やグラフの問題で、ヒントをおすと図が出るようになりました。</dd></div>
         <div><dt>1.7</dt><dd><b>なめらかな動き</b>　画面のきりかえやカードめくりが、なめらかになりました。設定で、ひかえめにもできます。</dd></div>
@@ -369,6 +378,7 @@ footer p{grid-column:1/-1;font-size:14px}
       <details><summary>機種変更をしたら、記録はどうなりますか？</summary><p>自動ではうつりません。前の端末の設定で「バックアップを書き出す」をおし、できたファイルを、新しい端末の設定の「バックアップを読みこむ」で入れてください。ノートの写真も、いっしょに入ります。</p></details>
       <details><summary>AIに、勉強の記録が送られますか？</summary><p>アプリから自動で送ることはありません。AIに相談したいときは、アプリが相談の文を作ります。それを自分でコピーして、いつも使っているAIアプリに貼ります。</p></details>
       <details><summary>画面をとじても、タイマーは進みますか？</summary><p>ポモドーロと本番タイマーは進みます。ストップウォッチは、タブをとじると止まり、次にひらいたとき、続きから使えます。</p></details>
+      <details><summary>音は出ますか？</summary><p>画面にさわると、BGMが小さめに流れます。消したいときは、タイトル画面の右上の「音 オン」をおすか、設定の「音」で切ってください。タイマーで集中しているあいだは、BGMは自動で止まります。</p></details>
       <details><summary>小学生も使えますか？</summary><p>いまは、中学生と高校生のためのアプリです。小学生の単元は入っていません。</p></details>
     </div>
   </div>
@@ -423,7 +433,7 @@ const SC = [
   ['勉強', 'カード', '単語や年号の暗記カード。めくる、4択、英語の読み上げができます。', 'card1'],
   ['勉強', 'ノート', '文字、手書き、写真で残せます。言葉や答えをかくして、とき直せます。', 'notes'],
   ['勉強', '復習', 'まちがえた問題、カード、ノートが、わすれかけるころにもう一度出ます。', 'review'],
-  ['タイマー', 'タイマー', 'ポモドーロとストップウォッチ。集中できる音も、4種類えらべます。', 'timer'],
+  ['タイマー', 'タイマー', 'ポモドーロとストップウォッチ。集中できる音も、5種類えらべます。', 'timer'],
   ['タイマー', '本番タイマー', '過去問を試験時間どおりにといて、大問ごとの時間をふりかえります。', 'exam'],
   ['タイマー', '記録', '教科ごとのグラフと、続いた日数。SNS用のカード画像も作れます。', 'stats'],
   ['志望校', '志望校', '全国の高校・高専・大学・短大からさがせます。目標まであといくつかも出ます。', 'school'],
