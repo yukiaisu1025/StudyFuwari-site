@@ -158,6 +158,11 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .room{background:#bfe6ff}
 .room .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 64px;align-items:center}
 .room>.wrap>img{width:100%;border-radius:34px;border:8px solid #fff}
+.sets{grid-column:1/-1}
+.sets h3{font-size:24px}
+.sets ul{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:18px 10px;margin-top:20px}
+.sets li{text-align:center;font-size:15px;font-weight:700;line-height:1.4}
+.sets img{width:100%;height:auto;margin-bottom:6px}
 .fc{grid-column:1/-1;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
 
 /* はじめかた */
@@ -212,6 +217,7 @@ footer p{grid-column:1/-1;font-size:14px}
  .tk ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
  .ut li{gap:8px 20px}
  .fc{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .sets ul{grid-template-columns:repeat(5,minmax(0,1fr))}
  .dev{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dev figure{grid-column:1/-1}
 }
 @media(max-width:720px){
@@ -231,6 +237,7 @@ footer p{grid-column:1/-1;font-size:14px}
  .dev figure{display:none}
 }
 @media(max-width:560px){
+ .sets ul{grid-template-columns:repeat(3,minmax(0,1fr))}
  .tk ol{grid-template-columns:minmax(0,1fr);gap:32px}.tk h3{font-size:19px}
  .path{gap:8px}.path b{padding:6px 14px;font-size:16px}
 }
@@ -298,7 +305,7 @@ footer p{grid-column:1/-1;font-size:14px}
     <div class="jump" id="jp"></div>
   </div>
   <ul class="gal" id="gl" tabindex="0" aria-label="アプリの画面。横に動かせます"></ul>
-  <div class="wrap"><p class="src">画面は、アプリに入っている「サンプルのデータ」で写したものです。学校の名前は書きかえています。</p></div>
+  <div class="wrap"><p class="src">画面は、アプリに入っている「サンプルのデータ」で写したものです。学校の名前は書きかえ、フワリンの服と部屋の一部は、見本用にかえています。</p></div>
 </section>
 
 <section class="band uni" id="units">
@@ -313,13 +320,15 @@ footer p{grid-column:1/-1;font-size:14px}
 
 <section class="band room">
   <div class="wrap">
-    <img src="img/room.webp" alt="フワリンの部屋。本だなと勉強づくえがあり、必勝はちまきをまいたフワリンが笑っている" width="712" height="468">
+    <img src="img/room.webp" alt="フワリンの部屋。夜景の見える部屋にピアノとソファがあり、怪盗の服を着たフワリンがいる" width="712" height="468">
     <div>
       <h2><span class="nb">勉強したぶん、</span><span class="nb">部屋がにぎやかに。</span></h2>
-      <p class="lead">勉強1分で1ポイント。やることを終えたときと、復習をしたときは5ポイント。たまったポイントで、着せかえ22種類と、部屋のかざり25種類がそろえられます。</p>
-      <p class="lead">その日だけ2倍はやくのぼれる「ブーストメーター」など、勉強がはかどるアイテムもあります。</p>
-      <p class="lead">高くのぼらないと手に入らないものもあります。宇宙ヘルメットは高度100kmから、土星のわっかは、土星に着いてから。</p>
+      <p class="lead">勉強1分で1ポイント。やることを終えたときと、復習をしたときは5ポイント。たまったポイントで、着せかえ70種類と、部屋のかざり42種類がそろえられます。</p>
+      <p class="lead">その日だけ2倍はやくのぼれる「ブーストメーター」、雪や花火が空に出る「びん」、「勉強おみくじ」などのアイテムもあります。</p>
+      <p class="lead">高くのぼらないと手に入らないものもあります。宇宙服と宇宙ヘルメットは高度100kmから、土星のわっかは、土星に着いてから。</p>
     </div>
+    <div class="sets"><h3>なりきりセット、9つ。</h3><p>ばらばらに交換するより、2わり安くそろいます。</p>
+      <ul><li><img src="img/sets/chef.webp" alt="コックさんのかっこうをしたフワリン" width="372" height="306" loading="lazy">コックさん</li><li><img src="img/sets/sleuth.webp" alt="名探偵のかっこうをしたフワリン" width="372" height="306" loading="lazy">名探偵</li><li><img src="img/sets/lab.webp" alt="科学者のかっこうをしたフワリン" width="372" height="306" loading="lazy">科学者</li><li><img src="img/sets/bee.webp" alt="みつばちのかっこうをしたフワリン" width="372" height="306" loading="lazy">みつばち</li><li><img src="img/sets/year.webp" alt="お正月のかっこうをしたフワリン" width="372" height="306" loading="lazy">お正月</li><li><img src="img/sets/magic.webp" alt="怪盗のかっこうをしたフワリン" width="372" height="306" loading="lazy">怪盗</li><li><img src="img/sets/idol.webp" alt="アイドルのかっこうをしたフワリン" width="372" height="306" loading="lazy">アイドル</li><li><img src="img/sets/hero.webp" alt="勇者のかっこうをしたフワリン" width="372" height="306" loading="lazy">勇者</li><li><img src="img/sets/space.webp" alt="宇宙飛行士のかっこうをしたフワリン" width="372" height="306" loading="lazy">宇宙飛行士</li></ul></div>
     <div class="fc" id="fc" role="img" aria-label="フワリンの16の表情"></div>
   </div>
 </section>
@@ -332,7 +341,7 @@ footer p{grid-column:1/-1;font-size:14px}
     <p class="lead">終わったときの順位で、No.1からTop500まで、7種類のエンブレムがもらえます。プロフィールには、5こまでかざれます。</p>
     <p class="lead">シーズン0は、2026年12月30日から2027年1月8日までです。</p>
   </div>
-  <div class="f s"><div class="ph"><img src="img/shots/rank.webp" alt="「フワリン学習ランキング」の画面。きみの順位は315位、585pt。もらえるエンブレムがならんでいる" width="640" height="1312" loading="lazy"></div><div class="ph"><img src="img/shots/ranks.webp" alt="順位表。自分の前と後ろに、Botの名前と点数がならんでいる" width="640" height="1312" loading="lazy"></div></div>
+  <div class="f s"><div class="ph"><img src="img/shots/rank.webp" alt="「フワリン学習ランキング」の画面。きみの順位は310位、585pt。もらえるエンブレムがならんでいる" width="640" height="1312" loading="lazy"></div><div class="ph"><img src="img/shots/ranks.webp" alt="順位表。自分の前と後ろに、Botの名前と点数がならんでいる" width="640" height="1312" loading="lazy"></div></div>
 </section>
 
 <section class="band" id="start">
@@ -362,14 +371,15 @@ footer p{grid-column:1/-1;font-size:14px}
       </dl>
     </div>
     <div class="ver"><h2>新しくなったこと</h2>
-      <p style="margin-top:14px">いまの版は、Ver Beta 2.1.0です。</p>
+      <p style="margin-top:14px">いまの版は、Ver Beta 2.1.5です。</p>
       <div class="now">
-        <figure><div class="ph"><img src="img/shots/items.webp" alt="ショップの「アイテム」の画面。ブーストメーター、ジャンプ台、スキップパスなどがならんでいる" width="640" height="1312" loading="lazy"></div><figcaption>ショップ</figcaption></figure>
-        <figure><div class="ph"><img src="img/shots/emb.webp" alt="エンブレムコレクションの画面。かざっているエンブレムと、ランキングのエンブレムがならんでいる" width="640" height="1312" loading="lazy"></div><figcaption>エンブレム</figcaption></figure>
-        <figure><div class="ph"><img src="img/shots/bond.webp" alt="「フワリンとの関係ランク」の画面。ハートにIXと書いてあり、「心の友」と出ている" width="640" height="1312" loading="lazy"></div><figcaption>関係ランク</figcaption></figure>
-        <figure><div class="ph"><img src="img/shots/arrive.webp" alt="「土星に到着！」の画面。環のある土星の上に、フワリンがいる" width="640" height="1312" loading="lazy"></div><figcaption>土星に到着</figcaption></figure>
+        <figure><div class="ph"><img src="img/shots/sets.webp" alt="ショップの「セット」の画面。コックさんセット、科学者セット、名探偵セット、みつばちセットがならんでいる" width="640" height="1312" loading="lazy"></div><figcaption>なりきりセット</figcaption></figure>
+        <figure><div class="ph"><img src="img/shots/fuku.webp" alt="ショップの「ふく」の画面。エプロン、まつりのはっぴ、白衣、ブレザーがならんでいる" width="640" height="1312" loading="lazy"></div><figcaption>ふく</figcaption></figure>
+        <figure><div class="ph"><img src="img/shots/newyear.webp" alt="フワリンの部屋。初日の出の壁に、門松と鏡もち。お正月の晴れ着のフワリンが、羽子板を持っている" width="640" height="1312" loading="lazy"></div><figcaption>お正月の部屋</figcaption></figure>
+        <figure><div class="ph"><img src="img/shots/sky.webp" alt="ホームの空に花火が上がっている。シルクハットとマントのフワリンが、「今夜は、花火の空だよ！」と言っている" width="640" height="1312" loading="lazy"></div><figcaption>花火の空</figcaption></figure>
       </div>
       <dl>
+        <div><dt>2.1.5</dt><dd><b>ふくとなりきりセット、新しいアイテム</b>　フワリンが、ふくを着られるようになりました。着せかえは49種類、部屋の品は19種類、アイコンのわくは5種類ふえて、9つのなりきりセットもあります。3倍はやくのぼれる「ターボメーター」、一気に3,000mのぼる「ロケットブースター」、空に雪や花火が出る「びん」、「勉強おみくじ」も入りました。品がふえたのに合わせて、ショップのねだんも見なおしました。持っている品とポイントは、そのままです。</dd></div>
         <div><dt>2.1.0</dt><dd><b>ショップ・ランキング・プロフィール</b>　新しいショップに、2倍はやくのぼれるブーストメーターなどのアイテムが入りました。Botと競う勉強ランキング、エンブレムをかざれるプロフィール、フワリンとの関係ランク、品が届くプレゼントボックスも始まりました。空の旅は、国際宇宙ステーションの先に、金星から宇宙のはてまで18か所のびました。タイマーの途中で、タイトル画面にもどることがあったのも直しました。</dd></div>
         <div><dt>2.0.6</dt><dd><b>フワリンの話しかた</b>　フワリンのことばが、いつも「ふわぁ、、」で始まるようになりました。ヒントも、応援も、AIのアドバイスも、この話しかたです。</dd></div>
         <div><dt>2.0.5</dt><dd><b>フワリンの声・ロゴ・タイトルの曲</b>　さわったときや、問題が終わったときに、フワリンの声が聞けます。ふつう・なやんでいる・うれしいの3つです。ひらいたときのロゴと、タイトル画面の曲、「はじめる」などをおしたときの決定の音も入りました。</dd></div>
@@ -445,7 +455,7 @@ rg.addEventListener('input', climb); climb();
 const IC = { ホーム: 'M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H14V15h-4v5.5H5.5A1.5 1.5 0 0 1 4 19z', 計画: 'M6.5 5h11a3 3 0 0 1 3 3v9.500a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3.500 10h17M8 3v4M16 3v4M8 14h3M8 17h6', 勉強: 'M12 6.5C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13', タイマー: 'M4.500 13.500a7.500 7.500 0 1 0 15 0 7.500 7.500 0 1 0-15 0M12 9.500v4l2.500 2M9.500 3h5M12 3v3', 志望校: 'M6 21V4M6 4.500c4-2.500 7 2 12 0v9c-5 2-8-2.500-12 0' };
 const SC = [
   ['ホーム', 'ホーム', '今日の勉強時間、今日の復習、今日のやること。入試までの日数も、ここでわかります。', 'home'],
-  ['ホーム', 'ショップ', '勉強してたまるポイントで、着せかえ、部屋の品、アイテムと交換します。', 'shop'],
+  ['ホーム', 'ショップ', '勉強してたまるポイントで、服やセット、部屋の品、アイテムと交換します。', 'shop'],
   ['ホーム', '部屋', 'フワリンの着がえと、部屋づくり。アイテムも、ここで使います。', 'room'],
   ['ホーム', 'ランキング', '勉強した時間で、Botと競います。順位で、エンブレムがもらえます。', 'rank'],
   ['ホーム', 'プロフィール', '名前とアイコンを変えたり、勉強の記録を見たり、エンブレムをかざったりできます。', 'me'],
