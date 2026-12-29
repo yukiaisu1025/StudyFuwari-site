@@ -117,6 +117,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .f .ph{width:min(46%,290px);height:max-content}
 .f .ph+.ph{margin-top:56px}
 .f.y{background:var(--mark)}
+.f.s{background:var(--sky)}
 .stp{counter-reset:s;margin-top:26px;display:grid;gap:18px}
 .stp li{counter-increment:s;position:relative;padding-left:54px}
 .stp li::before{content:counter(s);position:absolute;left:0;top:2px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;line-height:1}
@@ -314,12 +315,24 @@ footer p{grid-column:1/-1;font-size:14px}
   <div class="wrap">
     <img src="img/room.webp" alt="フワリンの部屋。本だなと勉強づくえがあり、必勝はちまきをまいたフワリンが笑っている" width="712" height="468">
     <div>
-      <h2>勉強したぶん、<wbr>部屋がにぎやかに。</h2>
-      <p class="lead">勉強1分で1ポイント。やることを終えたときと、復習をしたときは5ポイント。たまったポイントで、着せかえ14種類と、部屋のかざり20種類がそろえられます。</p>
-      <p class="lead">高くのぼらないと手に入らないものもあります。宇宙ヘルメットは、高度100kmから。</p>
+      <h2><span class="nb">勉強したぶん、</span><span class="nb">部屋がにぎやかに。</span></h2>
+      <p class="lead">勉強1分で1ポイント。やることを終えたときと、復習をしたときは5ポイント。たまったポイントで、着せかえ22種類と、部屋のかざり25種類がそろえられます。</p>
+      <p class="lead">その日だけ2倍はやくのぼれる「ブーストメーター」など、勉強がはかどるアイテムもあります。</p>
+      <p class="lead">高くのぼらないと手に入らないものもあります。宇宙ヘルメットは高度100kmから、土星のわっかは、土星に着いてから。</p>
     </div>
     <div class="fc" id="fc" role="img" aria-label="フワリンの16の表情"></div>
   </div>
+</section>
+
+<section class="duo" id="rank">
+  <div class="t">
+    <h2>勉強時間で、<wbr><span class="nb">順位を上げよう。</span></h2>
+    <p class="lead">「フワリン学習ランキング」は、1分勉強すると1pt。相手は全員Bot（コンピューター）なので、自分のペースで挑戦できます。</p>
+    <p class="big"><b>999</b>体のBotと競います</p>
+    <p class="lead">終わったときの順位で、No.1からTop500まで、7種類のエンブレムがもらえます。プロフィールには、5こまでかざれます。</p>
+    <p class="lead">シーズン0は、2026年12月30日から2027年1月8日までです。</p>
+  </div>
+  <div class="f s"><div class="ph"><img src="img/shots/rank.webp" alt="「フワリン学習ランキング」の画面。きみの順位は315位、585pt。もらえるエンブレムがならんでいる" width="640" height="1312" loading="lazy"></div><div class="ph"><img src="img/shots/ranks.webp" alt="順位表。自分の前と後ろに、Botの名前と点数がならんでいる" width="640" height="1312" loading="lazy"></div></div>
 </section>
 
 <section class="band" id="start">
@@ -349,14 +362,15 @@ footer p{grid-column:1/-1;font-size:14px}
       </dl>
     </div>
     <div class="ver"><h2>新しくなったこと</h2>
-      <p style="margin-top:14px">いまの版は、Ver Beta 2.0.6です。</p>
+      <p style="margin-top:14px">いまの版は、Ver Beta 2.1.0です。</p>
       <div class="now">
-        <figure><div class="ph"><img src="img/shots/logo.webp" alt="ひらいたときのロゴ。白い画面に、フワリンと「Fuwarin Group」の文字" width="640" height="1312" loading="lazy"></div><figcaption>ロゴ</figcaption></figure>
-        <figure><div class="ph"><img src="img/shots/title.webp" alt="タイトル画面。「ゲストログイン」のボタンと、笑っているフワリン" width="640" height="1312" loading="lazy"></div><figcaption>タイトル</figcaption></figure>
-        <figure><div class="ph"><img src="img/shots/dress.webp" alt="着がえのおひろめ。リボンをつけたフワリンが「ふわぁ、、どう、にあう？」と言っている" width="640" height="1312" loading="lazy"></div><figcaption>着がえ</figcaption></figure>
-        <figure><div class="ph"><img src="img/shots/arrive.webp" alt="「東京スカイツリーに到着！」の画面。スカイツリーの上にフワリンがいる" width="640" height="1312" loading="lazy"></div><figcaption>到着</figcaption></figure>
+        <figure><div class="ph"><img src="img/shots/items.webp" alt="ショップの「アイテム」の画面。ブーストメーター、ジャンプ台、スキップパスなどがならんでいる" width="640" height="1312" loading="lazy"></div><figcaption>ショップ</figcaption></figure>
+        <figure><div class="ph"><img src="img/shots/emb.webp" alt="エンブレムコレクションの画面。かざっているエンブレムと、ランキングのエンブレムがならんでいる" width="640" height="1312" loading="lazy"></div><figcaption>エンブレム</figcaption></figure>
+        <figure><div class="ph"><img src="img/shots/bond.webp" alt="「フワリンとの関係ランク」の画面。ハートにIXと書いてあり、「心の友」と出ている" width="640" height="1312" loading="lazy"></div><figcaption>関係ランク</figcaption></figure>
+        <figure><div class="ph"><img src="img/shots/arrive.webp" alt="「土星に到着！」の画面。環のある土星の上に、フワリンがいる" width="640" height="1312" loading="lazy"></div><figcaption>土星に到着</figcaption></figure>
       </div>
       <dl>
+        <div><dt>2.1.0</dt><dd><b>ショップ・ランキング・プロフィール</b>　新しいショップに、2倍はやくのぼれるブーストメーターなどのアイテムが入りました。Botと競う勉強ランキング、エンブレムをかざれるプロフィール、フワリンとの関係ランク、品が届くプレゼントボックスも始まりました。空の旅は、国際宇宙ステーションの先に、金星から宇宙のはてまで18か所のびました。タイマーの途中で、タイトル画面にもどることがあったのも直しました。</dd></div>
         <div><dt>2.0.6</dt><dd><b>フワリンの話しかた</b>　フワリンのことばが、いつも「ふわぁ、、」で始まるようになりました。ヒントも、応援も、AIのアドバイスも、この話しかたです。</dd></div>
         <div><dt>2.0.5</dt><dd><b>フワリンの声・ロゴ・タイトルの曲</b>　さわったときや、問題が終わったときに、フワリンの声が聞けます。ふつう・なやんでいる・うれしいの3つです。ひらいたときのロゴと、タイトル画面の曲、「はじめる」などをおしたときの決定の音も入りました。</dd></div>
         <div><dt>2.0.0</dt><dd><b>到着のカットイン・着がえ・BGM</b>　東京スカイツリーなどの高さまでのぼると、空がガラスのように割れて「到着！」と出ます。フワリンの着がえのおひろめ、タイトル画面、BGMとタップ音も入りました。</dd></div>
@@ -376,8 +390,9 @@ footer p{grid-column:1/-1;font-size:14px}
   <div class="wrap">
     <h2>よくある質問</h2>
     <div>
-      <details open><summary>お金はかかりますか？</summary><p>かかりません。無料で、会員登録もいりません。</p></details>
+      <details open><summary>お金はかかりますか？</summary><p>かかりません。無料で、会員登録もいりません。ショップの品も、勉強してたまるポイントで交換します。</p></details>
       <details><summary>App StoreやGoogle Playにありますか？</summary><p>ありません。ブラウザでひらくアプリです。ホーム画面に追加すると、ほかのアプリと同じように使えます。</p></details>
+      <details><summary>ランキングの相手は、だれですか？</summary><p>全員Bot（コンピューター）です。本物の人とは競いません。きみの名前や勉強時間が、ほかの人に見えることもありません。</p></details>
       <details><summary>機種変更をしたら、記録はどうなりますか？</summary><p>自動ではうつりません。前の端末の設定で「バックアップを書き出す」をおし、できたファイルを、新しい端末の設定の「バックアップを読みこむ」で入れてください。ノートの写真も、いっしょに入ります。</p></details>
       <details><summary>AIに、勉強の記録が送られますか？</summary><p>アプリから自動で送ることはありません。AIに相談したいときは、アプリが相談の文を作ります。それを自分でコピーして、いつも使っているAIアプリに貼ります。</p></details>
       <details><summary>画面をとじても、タイマーは進みますか？</summary><p>ポモドーロと本番タイマーは進みます。ストップウォッチは、タブをとじると止まり、次にひらいたとき、続きから使えます。</p></details>
@@ -419,7 +434,7 @@ const climb = () => {
   const lv = alt >= 1e5 ? 4 : alt >= 8849 ? 3 : alt >= 3776 ? 2 : alt >= 634 ? 1 : 0, a = MK.filter(x => x[0] <= alt).pop(), b = MK.find(x => x[0] > alt);
   $('cl').style.setProperty('--v', v / 900);
   $('hr').textContent = hm(min); $('al').textContent = alt >= 1e4 ? `${(alt / 1000).toFixed(alt >= 1e5 ? 0 : 1)}km` : `${alt.toLocaleString()}m`;
-  $('nx').textContent = !b ? '国際宇宙ステーションに着いた！' : `${a[0] ? `${a[1]}をこえた。` : ''}${b[1]}まで、あと${hm(Math.ceil((b[0] - alt) / 10))}。`;
+  $('nx').textContent = !b ? '国際宇宙ステーションに着いた！ この先は、金星から宇宙のはてまで続きます。' : `${a[0] ? `${a[1]}をこえた。` : ''}${b[1]}まで、あと${hm(Math.ceil((b[0] - alt) / 10))}。`;
   rg.setAttribute('aria-valuetext', `${$('hr').textContent}で${$('al').textContent}`);
   sk.forEach((e, k) => e.classList.toggle('on', k === lv));
   const s = `img/fuwarin/${FC[lv]}.webp`; if ($('fw').getAttribute('src') !== s) $('fw').src = s;
@@ -430,6 +445,11 @@ rg.addEventListener('input', climb); climb();
 const IC = { ホーム: 'M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H14V15h-4v5.5H5.5A1.5 1.5 0 0 1 4 19z', 計画: 'M6.5 5h11a3 3 0 0 1 3 3v9.500a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3.500 10h17M8 3v4M16 3v4M8 14h3M8 17h6', 勉強: 'M12 6.5C10 5 7 4.500 3.500 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13', タイマー: 'M4.500 13.500a7.500 7.500 0 1 0 15 0 7.500 7.500 0 1 0-15 0M12 9.500v4l2.500 2M9.500 3h5M12 3v3', 志望校: 'M6 21V4M6 4.500c4-2.500 7 2 12 0v9c-5 2-8-2.500-12 0' };
 const SC = [
   ['ホーム', 'ホーム', '今日の勉強時間、今日の復習、今日のやること。入試までの日数も、ここでわかります。', 'home'],
+  ['ホーム', 'ショップ', '勉強してたまるポイントで、着せかえ、部屋の品、アイテムと交換します。', 'shop'],
+  ['ホーム', '部屋', 'フワリンの着がえと、部屋づくり。アイテムも、ここで使います。', 'room'],
+  ['ホーム', 'ランキング', '勉強した時間で、Botと競います。順位で、エンブレムがもらえます。', 'rank'],
+  ['ホーム', 'プロフィール', '名前とアイコンを変えたり、勉強の記録を見たり、エンブレムをかざったりできます。', 'me'],
+  ['ホーム', 'ボックス', '手に入れた品と、お知らせが届きます。', 'box'],
   ['計画', '予定', '日・週・月で見られます。終わらなかった分は、次の日へ自動でふり分けます。', 'plan'],
   ['計画', '問題集', 'ワークを入れると、「1日何ページで間に合うか」を毎日計算します。', 'books'],
   ['勉強', '問題', '学年と教科から、単元をえらんでときます。前の点数から、おすすめも出ます。', 'learn'],
